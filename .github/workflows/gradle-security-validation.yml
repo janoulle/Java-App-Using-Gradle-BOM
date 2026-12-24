@@ -33,20 +33,11 @@ jobs:
           gradle-version: '9.9.4'
           cache-disabled: true
           add-job-summary: never
-      - name: Generate maintained wrapper and lock candidates
-        run: |
-          gradle --no-daemon --no-scan --console=plain wrapper --gradle-version 9.9.4 --distribution-type bin --gradle-distribution-sha256-sum b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b
-          gradle --no-daemon --no-scan --console=plain dependencies --write-locks
-      - name: Preserve generated candidates for review
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        with:
-          name: gradle-build-candidates
-          path: |
-            gradlew*
-            gradle/wrapper/*
-            gradle.lockfile
       - name: Build and run the sample test and greeting tasks
-        run: gradle --no-daemon --no-scan --console=plain build hello helloV2
+        run: |
+          ./gradlew --no-daemon --no-scan --console=plain build hello helloV2
+          ./gradlew --no-daemon --no-scan --console=plain dependencies --write-locks
+          git diff --exit-code -- gradle.lockfile
       - name: Prepare the verified scanner and public databases
         shell: bash
         run: |
