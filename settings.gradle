@@ -8,4 +8,3 @@
  */
 
 rootProject.name = 'java_app_with_gradle_bom'
-enableFeaturePreview('IMPROVED_POM_SUPPORT')

@@ -1,25 +1,26 @@
-class Greeting extends DefaultTask {
-    String message
-    String recipient
+import org.gradle.api.provider.Property
+
+abstract class Greeting extends DefaultTask {
+    @Input
+    abstract Property<String> getMessage()
+    @Input
+    abstract Property<String> getRecipient()
 
     @TaskAction
     void sayGreeting() {
-        println "${message}, ${recipient}!"
+        println "${message.get()}, ${recipient.get()}!"
     }
 }
 
-//if a task does not have a group it will not be listed unless --all is specified when running `gradle tasks`
-task hello {
-    group 'Welcome Wagon'
-    description 'My dummy task'
-    doLast {
-        println 'Howdy'
-    }
+tasks.register('hello') {
+    group = 'Welcome Wagon'
+    description = 'Prints the sample greeting'
+    doLast { println 'Howdy' }
 }
 
-task helloV2(type: Greeting) {
-    group 'Welcome Wagon'
-    description 'Prints the configured message'
-    message 'Hello'
-    recipient 'World'
+tasks.register('helloV2', Greeting) {
+    group = 'Welcome Wagon'
+    description = 'Prints the configured message'
+    message.set('Hello')
+    recipient.set('World')
 }
